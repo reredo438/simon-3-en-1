@@ -354,7 +354,7 @@ function updateProgress(){const pct=Math.round(Object.keys(state.done).filter(k=
 document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b){renderStep(+b.dataset.goto);document.getElementById("sidebar").classList.remove("open")}});
 document.getElementById("prevBtn").onclick=()=>renderStep(state.step-1);document.getElementById("nextBtn").onclick=()=>state.step===steps.length-1?window.scrollTo({top:0,behavior:"smooth"}):renderStep(state.step+1);document.getElementById("continueBtn").onclick=()=>renderStep(state.step);document.getElementById("menuBtn").onclick=()=>{const open=document.getElementById("sidebar").classList.toggle("open");document.getElementById("menuBtn").setAttribute("aria-expanded",open)};document.getElementById("resetBtn").onclick=()=>{if(confirm("Vols esborrar el progrés, les comprovacions i les anotacions d'este navegador?")){localStorage.removeItem("simon-kit-state");location.reload()}};
 document.querySelectorAll(".simon-btn").forEach(b=>b.onclick=()=>{b.classList.add("lit");setTimeout(()=>b.classList.remove("lit"),250)});
-document.querySelectorAll('[data-goto="1"]').forEach(b=>b.dataset.goto="3");
+document.querySelectorAll('.pending-mini [data-goto="1"], .warning-banner [data-goto="1"]').forEach(b=>b.dataset.goto="3");
 document.querySelector(".hero-chips span").textContent="15 reptes";
 document.querySelector(".hero-copy .eyebrow").textContent="UECO · TECNOLOGIA I DIGITALITZACIÓ · EQUIP ROIG · 3r ESO A";
 document.addEventListener("input",e=>{if(e.target.classList.contains("measure-input"))updateMeasures()});
@@ -365,3 +365,5 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-deep]");if
 document.getElementById("closeTheory").onclick=()=>theoryModal.close();
 theoryModal.addEventListener("click",e=>{if(e.target===theoryModal)theoryModal.close()});
 renderStep(state.step,false);
+const requestedStep = Number(new URLSearchParams(location.search).get('repte'));
+if (Number.isInteger(requestedStep) && requestedStep >= 1 && requestedStep <= steps.length) renderStep(requestedStep - 1);
