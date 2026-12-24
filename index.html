@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Kit didàctic interactiu per construir Simon 3 en 1, projecte UECO de 3r d'ESO.">
+  <title>Simon 3 en 1 · Kit didàctic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+  <a class="skip" href="#lesson">Salta al contingut</a>
+  <header class="topbar">
+    <button class="menu" id="menuBtn" aria-label="Obri el menú" aria-expanded="false">☰</button>
+    <a class="brand" href="#inici" aria-label="Inici de Simon 3 en 1"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>SIMON <b>3 EN 1</b></span></a>
+    <div class="top-actions"><button class="ghost" id="resetBtn">Reinicia el progrés</button><button class="print" onclick="window.print()">Imprimeix</button></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Passos del projecte">
+      <div class="progress-card"><div><span>Progrés del kit</span><strong id="progressText">0%</strong></div><div class="progress-track"><i id="progressBar"></i></div><small>El progrés es guarda en este navegador.</small></div>
+      <nav id="stepNav"></nav>
+      <div class="pending-mini"><b>⚠ 4 dades pendents</b><span>No connectes la fase de potència fins validar-les.</span><button data-goto="1">Veure comprovacions</button></div>
+    </aside>
+
+    <main id="lesson" tabindex="-1">
+      <section class="hero" id="inici">
+        <div class="hero-copy"><span class="eyebrow">UECO · TECNOLOGIA I DIGITALITZACIÓ · 3r ESO</span><h1>Construïm un joc que <em>pensa, brilla i sona.</em></h1><p>Un kit didàctic per muntar, comprendre i programar tres jocs amb quatre botons: memòria, reflexos i ritme.</p><div class="hero-actions"><button class="primary" data-goto="0">Comença el muntatge</button><button class="secondary" id="continueBtn">Continua on estaves</button></div><div class="hero-chips"><span>12 passos</span><span>Proves reals</span><span>Codi copiable</span><span>Preguntes autocorrectives</span></div></div>
+        <div class="simon-visual" aria-label="Quatre botons de colors del joc"><div class="board"><button class="simon-btn red" aria-label="Botó roig"></button><button class="simon-btn green" aria-label="Botó verd"></button><button class="simon-btn yellow" aria-label="Botó groc"></button><button class="simon-btn blue" aria-label="Botó blau"></button><div class="nano">NANO<br><small>CONTROL</small></div></div><p>Prova els botons ↑</p></div>
+      </section>
+
+      <section class="system-map" aria-label="Funcionament del sistema"><div><small>ENTRADES</small><b>Botons + selector</b></div><span>→</span><div><small>CONTROL</small><b>Arduino Nano</b></div><span>→</span><div><small>EIXIDES</small><b>Llum + so</b></div></section>
+
+      <section class="warning-banner"><span>⚠</span><div><b>Primera versió funcional amb punts de control</b><p>La web no inventa mesures. Quan una dada depén dels components reals, trobaràs una targeta “PENDENT DE VERIFICAR” i una prova guiada.</p></div><button data-goto="1">Revisa-les</button></section>
+
+      <article class="lesson-card" id="stepContent" aria-live="polite"></article>
+      <div class="lesson-nav"><button id="prevBtn">Pas anterior</button><button id="nextBtn" class="primary">Pas següent</button></div>
+    </main>
+  </div>
+
+  <template id="quizTemplate"><fieldset class="quiz"><legend></legend><div class="quiz-options"></div><button class="check-answer">Comprova</button><p class="quiz-feedback" aria-live="polite"></p></fieldset></template>
+  <dialog class="theory-modal" id="theoryModal" aria-labelledby="theoryModalTitle">
+    <div class="modal-head"><div><span class="eyebrow">APROFUNDIM</span><h2 id="theoryModalTitle">Entén la tecnologia</h2></div><button id="closeTheory" aria-label="Tanca la finestra">×</button></div>
+    <div class="modal-body" id="theoryModalBody"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
